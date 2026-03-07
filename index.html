@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Brand Assessment | Build Your Brand That Works</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #333333;
+            background-color: #F6F5EF;
+            line-height: 1.6;
+        }
+
+        /* ===== UTILITY ===== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #F6F5EF;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 128, 128, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #008080;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: #333333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #008080;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #F6F5EF 0%, #f0ebe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 163, 163, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #333333;
+            font-weight: 700;
+        }
+
+        .hero .accent {
+            color: #008080;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666666;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .hero .cta-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #008080 0%, #006666 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(0, 128, 128, 0.15);
+            margin-bottom: 12px;
+        }
+
+        .hero .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 128, 128, 0.25);
+        }
+
+        .hero .cta-note {
+            display: block;
+            font-size: 13px;
+            color: #999999;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* ===== VALUE PROP SECTION ===== */
+        .value-prop {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .value-prop-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .value-card {
+            padding: 40px;
+            background: #F6F5EF;
+            border-radius: 8px;
+            border-left: 4px solid #008080;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 128, 128, 0.1);
+        }
+
+        .value-card h3 {
+            color: #008080;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .value-card p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ===== BRAND DIMENSIONS ===== */
+        .brand-dimensions {
+            padding: 60px 20px;
+            background: #F6F5EF;
+        }
+
+        .brand-dimensions-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .dimensions-intro {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #666666;
+        }
+
+        .dimensions-intro p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        .dimension-badge {
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0dcd6;
+            transition: all 0.3s ease;
+        }
+
+        .dimension-badge:hover {
+            border-color: #008080;
+            background: rgba(0, 128, 128, 0.05);
+        }
+
+        .dimension-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .dimension-badge p {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        /* ===== ARCHETYPES SECTION ===== */
+        .archetypes {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .archetypes-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .intro-text {
+            font-size: 16px;
+            color: #666666;
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .archetypes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .archetype-card {
+            padding: 30px;
+            background: #F6F5EF;
+            border-radius: 8px;
+            border-top: 4px solid #008080;
+            transition: all 0.3s ease;
+        }
+
+        .archetype-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 128, 128, 0.1);
+        }
+
+        .archetype-card h3 {
+            color: #008080;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .archetype-card p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            padding: 80px 20px;
+            background: #F6F5EF;
+        }
+
+        .services-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #008080 0%, #00a3a3 50%, #008080 100%);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 0;
+            }
+        }
+
+        .timeline-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 128, 128, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            box-shadow: 0 8px 24px rgba(0, 128, 128, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #008080;
+            border: 4px solid #F6F5EF;
+            border-radius: 50%;
+            top: 30px;
+            left: -48px;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item::before {
+                left: -30px;
+            }
+        }
+
+        .timeline-item h4 {
+            color: #008080;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .timeline-item .duration {
+            font-size: 13px;
+            color: #999999;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* ===== QUIZ SECTION ===== */
+        .quiz-section {
+            display: none;
+            padding: 60px 20px;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .quiz-section.active {
+            display: block;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0dcd6;
+            border-radius: 2px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #008080 0%, #00a3a3 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h2 {
+            font-size: 28px;
+            color: #333333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .quiz-header p {
+            color: #999999;
+            font-size: 14px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            font-size: 13px;
+            color: #999999;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-option {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #F6F5EF;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .answer-option:hover {
+            background: rgba(0, 128, 128, 0.05);
+            border-color: #008080;
+        }
+
+        .answer-option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #008080;
+            width: 18px;
+            height: 18px;
+        }
+
+        .answer-option.selected {
+            background: rgba(0, 128, 128, 0.1);
+            border-color: #008080;
+        }
+
+        .answer-textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0dcd6;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.2s ease;
+        }
+
+        .answer-textarea:focus {
+            outline: none;
+            border-color: #008080;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 14px 24px;
+            background: #F6F5EF;
+            color: #333333;
+            border: 2px solid #e0dcd6;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: #008080;
+            background: rgba(0, 128, 128, 0.05);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 14px 24px;
+            background: #008080;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #006666;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 128, 128, 0.2);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ===== CONTACT CAPTURE ===== */
+        .contact-capture {
+            display: none;
+            padding: 60px 20px;
+            background: white;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .contact-capture.active {
+            display: flex;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-header h2 {
+            font-size: 28px;
+            color: #333333;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .contact-header p {
+            color: #666666;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0dcd6;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #008080;
+        }
+
+        .contact-capture .btn-primary {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* ===== RESULTS SECTION ===== */
+        .results-section {
+            display: none;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #F6F5EF 0%, #f0ebe2 100%);
+            min-height: 100vh;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 12px 40px rgba(0, 128, 128, 0.15);
+        }
+
+        .score-value {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: #008080;
+            line-height: 1;
+        }
+
+        .score-max {
+            font-size: 16px;
+            color: #999999;
+            margin-top: 5px;
+        }
+
+        .score-headline {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .score-subtext {
+            color: #666666;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .insights-section {
+            margin-bottom: 50px;
+        }
+
+        .insights-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 25px;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #008080;
+            box-shadow: 0 2px 8px rgba(0, 128, 128, 0.08);
+        }
+
+        .insight-card h4 {
+            color: #008080;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .insight-card p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .archetype-result {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border-top: 4px solid #00a3a3;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 128, 128, 0.1);
+        }
+
+        .archetype-result h3 {
+            color: #008080;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .archetype-result p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .cta-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .cta-button {
+            padding: 16px 24px;
+            background: #008080;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #006666;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 128, 128, 0.2);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: #008080;
+            border: 2px solid #008080;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(0, 128, 128, 0.05);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .value-grid {
+                gap: 20px;
+            }
+
+            .value-card {
+                padding: 25px;
+            }
+
+            .timeline {
+                padding: 20px 0;
+            }
+
+            .timeline-item::before {
+                left: -34px;
+            }
+
+            .dimensions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cta-options {
+                grid-template-columns: 1fr;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-number {
+                font-size: 42px;
+            }
+
+            .score-headline {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Personal Brand Co.</div>
+            <nav>
+                <a href="#" class="nav-link" onclick="scrollToSection('hero'); return false;">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>You're doing everything <span class="accent">right</span> — but your brand doesn't match your talent.</h1>
+            <p>You post. You network. You build credentials. Yet somehow, the right people still don't know what you're actually capable of.</p>
+            <button class="cta-primary" onclick="startQuiz()">Start Your Free Brand Assessment</button>
+            <span class="cta-note">Takes 3 minutes. No credit card. Instant results.</span>
+        </div>
+    </section>
+
+    <!-- VALUE PROPOSITION SECTION -->
+    <section class="value-prop">
+        <div class="value-prop-content">
+            <h2 class="section-title fade-in">What We Measure</h2>
+            <div class="value-grid">
+                <div class="value-card fade-in">
+                    <h3>Brand Visibility</h3>
+                    <p>How well the right people can find and recognize you. Not just followers — discoverability by people who actually matter to your goals.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Brand Authority</h3>
+                    <p>Whether your expertise converts to genuine trust. The gap between what you know and what people believe about what you know.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Brand Consistency</h3>
+                    <p>If your message holds together across every touchpoint. LinkedIn. Your website. How you speak in interviews. The coherence matters.</p>
+                </div>
+            </div>
+            <div style="text-align: center; color: #999999; margin-top: 40px; font-size: 14px;">
+                Built from analyzing 50+ executive brands across 8 industries. Based on a 6-dimension evaluation framework used by brand strategists worldwide.
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND DIMENSIONS -->
+    <section class="brand-dimensions">
+        <div class="brand-dimensions-content">
+            <div class="dimensions-intro">
+                <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #008080; margin-bottom: 15px;">THE FRAMEWORK</p>
+                <p>Every strong personal brand scores well across these six dimensions:</p>
+            </div>
+            <div class="dimensions-grid">
+                <div class="dimension-badge fade-in">
+                    <div class="dimension-icon">👁️</div>
+                    <p>Visibility</p>
+                </div>
+                <div class="dimension-badge fade-in">
+                    <div class="dimension-icon">🎯</div>
+                    <p>Authority</p>
+                </div>
+                <div class="dimension-badge fade-in">
+                    <div class="dimension-icon">⭐</div>
+                    <p>Differentiation</p>
+                </div>
+                <div class="dimension-badge fade-in">
+                    <div class="dimension-icon">🔄</div>
+                    <p>Consistency</p>
+                </div>
+                <div class="dimension-badge fade-in">
+                    <div class="dimension-icon">💬</div>
+                    <p>Engagement</p>
+                </div>
+                <div class="dimension-badge fade-in">
+                    <div class="dimension-icon">✨</div>
+                    <p>Authenticity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHETYPES SECTION -->
+    <section class="archetypes">
+        <div class="archetypes-content">
+            <h2 class="section-title fade-in">The Three Brand Traps</h2>
+            <p class="intro-text fade-in">Most professionals fall into one of these patterns. The assessment will tell you which one, and what to fix first.</p>
+            <div class="archetypes-grid">
+                <div class="archetype-card fade-in">
+                    <h3>The Loud Nobody</h3>
+                    <p>High visibility. Low authority. Gets views but can't convert attention into opportunity. You're seen, but not believed.</p>
+                </div>
+                <div class="archetype-card fade-in">
+                    <h3>The Best Kept Secret</h3>
+                    <p>High authority. Low visibility. Respected by peers inside your bubble, invisible to everyone else. The people who matter don't know you exist.</p>
+                </div>
+                <div class="archetype-card fade-in">
+                    <h3>The Boring Corporate</h3>
+                    <p>High consistency. Low authenticity. Shows up like clockwork, but nobody cares. You're professional, but forgettable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <div class="services-content">
+            <h2 class="section-title fade-in">A Proven 4-Phase System</h2>
+            <p class="intro-text fade-in">Build a brand that actually works — not just looks good.</p>
+            <div class="timeline">
+                <div class="timeline-items">
+                    <div class="timeline-item fade-in">
+                        <h4>Phase 1: Assessment & Discovery</h4>
+                        <div class="duration">Weeks 1–3</div>
+                        <p>We run a deep-dive audit of your current brand across all channels. Identify gaps. Find your real competitive edge.</p>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <h4>Phase 2: Strategy & Identity</h4>
+                        <div class="duration">Weeks 4–7</div>
+                        <p>Build your positioning statement. Define your target audience with precision. Create a differentiation strategy that sticks.</p>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <h4>Phase 3: Foundation Building</h4>
+                        <div class="duration">Weeks 8–12</div>
+                        <p>Redesign your LinkedIn, website, and messaging. Create a content strategy tailored to your goals. Launch with confidence.</p>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <h4>Phase 4: Growth & Acceleration</h4>
+                        <div class="duration">Months 4–12+</div>
+                        <p>Ongoing strategy refinement, content collaboration, and opportunity maximization. Build momentum that compounds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="quiz-section" id="quiz-section">
+        <div class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="quiz-header">
+                <h2>Your Personal Brand Assessment</h2>
+                <p>Answer honestly. No wrong answers — just data to help us understand where you are.</p>
+            </div>
+
+            <div id="questions-container">
+                <!-- Questions inserted here by JS -->
+            </div>
+
+            <div class="quiz-navigation">
+                <button class="btn-secondary" id="btn-prev" onclick="previousQuestion()" disabled>Back</button>
+                <button class="btn-primary" id="btn-next" onclick="nextQuestion()">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT CAPTURE SECTION -->
+    <section class="contact-capture" id="contact-section">
+        <div class="contact-form">
+            <div class="contact-header">
+                <h2>Almost done</h2>
+                <p>Where should we send your personalized brand report?</p>
+            </div>
+            <form id="contact-form" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <button type="submit" class="btn-primary">Get My Brand Score</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section" id="results-section">
+        <div class="results-container">
+            <div class="score-display">
+                <div class="score-circle">
+                    <div class="score-value">
+                        <div class="score-number" id="score-number">0</div>
+                        <div class="score-max">out of 60</div>
+                    </div>
+                </div>
+                <h2 class="score-headline" id="score-headline">Your brand is taking shape.</h2>
+                <p class="score-subtext" id="score-subtext">Here's what our assessment found.</p>
+            </div>
+
+            <div class="insights-section">
+                <h3 class="insights-title">Your Biggest Opportunities</h3>
+                <div class="insights-grid" id="insights-container">
+                    <!-- Insights inserted by JS -->
+                </div>
+            </div>
+
+            <div class="archetype-result">
+                <h3 id="archetype-name">Brand Archetype</h3>
+                <p id="archetype-description">Your assessment results suggest you fit this brand pattern.</p>
+            </div>
+
+            <div class="cta-options" id="cta-container">
+                <!-- CTAs inserted by JS based on score -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== QUIZ DATA =====
+        const quizQuestions = [
+            {
+                id: 1,
+                type: 'multiple-choice',
+                text: 'How often do you publish content on LinkedIn?',
+                options: ['Daily', '2–3x per week', 'Weekly', 'Rarely', 'Never'],
+                weights: [6, 5, 4, 2, 1]
+            },
+            {
+                id: 2,
+                type: 'multiple-choice',
+                text: 'Do you have a clearly defined target audience for your personal brand?',
+                options: ['Yes, very specific', 'Somewhat', 'Not really', "I haven't thought about it"],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 3,
+                type: 'multiple-choice',
+                text: 'How consistent is your visual identity across platforms?',
+                options: ['Very consistent', 'Mostly', 'Somewhat', 'Not at all'],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 4,
+                type: 'multiple-choice',
+                text: 'Do people outside your immediate network seek your opinion on your area of expertise?',
+                options: ['Frequently', 'Sometimes', 'Rarely', 'Never'],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 5,
+                type: 'multiple-choice',
+                text: 'How would you describe your LinkedIn headline?',
+                options: ['Clear value proposition', 'Job title only', "Haven't updated it", "Don't have LinkedIn"],
+                weights: [6, 3, 2, 1]
+            },
+            {
+                id: 6,
+                type: 'multiple-choice',
+                text: 'Do you have professional photos that reflect your personal brand?',
+                options: ['Yes, recent', 'Yes, outdated', 'No', 'Not sure what that means'],
+                weights: [6, 3, 1, 1]
+            },
+            {
+                id: 7,
+                type: 'multiple-choice',
+                text: 'How often do you engage with others\' content in your industry?',
+                options: ['Daily', 'A few times a week', 'Occasionally', 'Never'],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 8,
+                type: 'multiple-choice',
+                text: 'Do you have a content strategy or editorial calendar?',
+                options: ['Yes, detailed', 'Loose plan', 'Post when inspired', 'No plan'],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 9,
+                type: 'multiple-choice',
+                text: 'Can you articulate your unique differentiator in one sentence?',
+                options: ['Yes, confidently', 'Kind of', 'Struggle with it', "Haven't defined one"],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 10,
+                type: 'multiple-choice',
+                text: 'Have you received inbound opportunities (speaking, media, partnerships) from your online presence?',
+                options: ['Regularly', 'A few times', 'Once or twice', 'Never'],
+                weights: [6, 4, 2, 1]
+            },
+            {
+                id: 11,
+                type: 'multiple-choice',
+                text: 'What\'s your biggest frustration with your personal brand?',
+                options: ['Not enough visibility', 'Not seen as the expert I am', "Don't know where to start", 'Inconsistent execution', 'Other'],
+                weights: [1, 1, 1, 1, 1]
+            },
+            {
+                id: 12,
+                type: 'multiple-choice',
+                text: 'What\'s stopped you from investing in your brand?',
+                options: ['Time', 'Budget', "Didn't know where to start", "Didn't think it mattered", 'Already working on it'],
+                weights: [1, 1, 1, 1, 1]
+            },
+            {
+                id: 13,
+                type: 'multiple-choice',
+                text: 'Which approach resonates most?',
+                options: ['DIY with a guide', 'Done-with-you coaching', 'Done-for-you service', 'Not sure yet'],
+                weights: [1, 1, 1, 1]
+            },
+            {
+                id: 14,
+                type: 'multiple-choice',
+                text: 'What\'s your primary professional goal this year?',
+                options: ['Career advancement', 'Business growth', 'Industry recognition', 'Career transition', 'Building a side project'],
+                weights: [1, 1, 1, 1, 1]
+            },
+            {
+                id: 15,
+                type: 'text',
+                text: 'Anything else about your brand challenges you\'d like us to know?',
+                placeholder: 'Your thoughts here...'
+            }
+        ];
+
+        const archetypes = {
+            'loud-nobody': {
+                name: 'The Loud Nobody',
+                description: 'You\'re visible but not yet trusted. You show up, you get views, but people don\'t believe you\'re the expert you actually are. The fix: shift focus from volume to authority. Quality over quantity. Show your work, not just your presence.'
+            },
+            'best-kept-secret': {
+                name: 'The Best Kept Secret',
+                description: 'People who know you respect you deeply. But they\'re too small a circle. You\'re playing to an audience that already knows your value. The fix: get visible to people outside your bubble. Strategic positioning in channels where your ideal clients actually spend time.'
+            },
+            'boring-corporate': {
+                name: 'The Boring Corporate',
+                description: 'You\'re consistent and professional. Everything is locked down. But there\'s no spark. No personality. No reason for anyone to care beyond the transaction. The fix: inject authenticity. Let people see who you actually are, not just your credentials.'
+            },
+            'emerging-brand': {
+                name: 'The Emerging Brand',
+                description: 'You\'re building something. You\'re not at any extreme yet. That\'s good — it means you\'re in a sweet spot to compound your efforts. The fix: choose one dimension to lead with, build momentum there, then layer the others.'
+            },
+            'balanced-brand': {
+                name: 'The Balanced Brand',
+                description: 'You\'ve got the fundamentals working across multiple dimensions. You\'re not a star yet, but you\'re close. The fix: find your differentiator and amplify it. One thing better than everyone else, not ten things as well as everyone else.'
+            },
+            'dominant-brand': {
+                name: 'The Dominant Brand',
+                description: 'You\'re already operating at a high level. People know you, trust you, and remember you. The fix: scale what\'s working. Double down on your edge. Keep compounding.'
+            }
+        };
+
+        // ===== STATE =====
+        let currentQuestion = 0;
+        let answers = {};
+        let contactInfo = {};
+        let quizScore = 0;
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestion();
+            setupIntersectionObserver();
+        });
+
+        // ===== INTERSECTION OBSERVER FOR FADE-IN EFFECTS =====
+        function setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ===== QUIZ FUNCTIONS =====
+        function startQuiz() {
+            document.getElementById('hero').style.display = 'none';
+            document.getElementById('quiz-section').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            currentQuestion = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const question = quizQuestions[currentQuestion];
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+
+            const questionNumber = document.createElement('div');
+            questionNumber.className = 'question-number';
+            questionNumber.textContent = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.textContent = question.text;
+
+            questionDiv.appendChild(questionNumber);
+            questionDiv.appendChild(questionText);
+
+            if (question.type === 'multiple-choice') {
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'answer-options';
+
+                question.options.forEach((option, index) => {
+                    const label = document.createElement('label');
+                    label.className = 'answer-option';
+                    if (answers[currentQuestion] === index) {
+                        label.classList.add('selected');
+                    }
+
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `question-${currentQuestion}`;
+                    input.value = index;
+                    input.checked = answers[currentQuestion] === index;
+
+                    input.addEventListener('change', function() {
+                        answers[currentQuestion] = index;
+                        document.querySelectorAll('.answer-option').forEach(opt => opt.classList.remove('selected'));
+                        label.classList.add('selected');
+                    });
+
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(option));
+                    optionsDiv.appendChild(label);
+                });
+
+                questionDiv.appendChild(optionsDiv);
+            } else if (question.type === 'text') {
+                const textarea = document.createElement('textarea');
+                textarea.className = 'answer-textarea';
+                textarea.placeholder = question.placeholder;
+                textarea.value = answers[currentQuestion] || '';
+                textarea.addEventListener('change', function() {
+                    answers[currentQuestion] = this.value;
+                });
+                questionDiv.appendChild(textarea);
+            }
+
+            container.appendChild(questionDiv);
+
+            updateProgressBar();
+            updateButtons();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showContactCapture();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('btn-prev');
+            const nextBtn = document.getElementById('btn-next');
+
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizQuestions.length - 1 ? 'Continue' : 'Next';
+        }
+
+        function showContactCapture() {
+            document.getElementById('quiz-section').classList.remove('active');
+            document.getElementById('contact-section').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            contactInfo.firstName = document.getElementById('first-name').value;
+            contactInfo.email = document.getElementById('email').value;
+
+            calculateScore();
+            showResults();
+        }
+
+        // ===== SCORING AND RESULTS =====
+        function calculateScore() {
+            let score = 0;
+
+            for (let i = 0; i < 10; i++) {
+                const question = quizQuestions[i];
+                const answerIndex = answers[i] !== undefined ? answers[i] : 0;
+                const weight = question.weights[answerIndex];
+                score += weight;
+            }
+
+            quizScore = score;
+        }
+
+        function getArchetype() {
+            if (quizScore <= 15) return 'loud-nobody';
+            if (quizScore <= 25) return 'best-kept-secret';
+            if (quizScore <= 35) return 'boring-corporate';
+            if (quizScore <= 42) return 'emerging-brand';
+            if (quizScore <= 50) return 'balanced-brand';
+            return 'dominant-brand';
+        }
+
+        function getScoreHeadline() {
+            if (quizScore <= 15) return 'Your brand is invisible — but that\'s about to change.';
+            if (quizScore <= 25) return 'You\'ve got foundations — now let\'s build on them.';
+            if (quizScore <= 35) return 'Strong brand in progress — here\'s how to accelerate.';
+            if (quizScore <= 42) return 'You\'re finding your rhythm. Let\'s lock it in.';
+            if (quizScore <= 50) return 'You\'re ahead of 85% of professionals. Let\'s make it dominant.';
+            return 'You\'re already operating at a high level. Let\'s scale it.';
+        }
+
+        function getInsights() {
+            const insights = [];
+
+            if (answers[0] === 4 || answers[0] === 3) {
+                insights.push({
+                    title: 'Publishing Frequency',
+                    text: 'You\'re not showing up consistently. Your ideal audience can\'t develop familiarity with your voice if they rarely see you. Even one post per week beats silence.'
+                });
+            }
+
+            if (answers[1] === 3 || answers[1] === 2) {
+                insights.push({
+                    title: 'Audience Clarity',
+                    text: 'You\'re writing for everyone, which means you\'re reaching no one. Define your target with specificity: industry, role, challenge, income level. Precision converts.'
+                });
+            }
+
+            if (answers[3] === 3 || answers[3] === 2) {
+                insights.push({
+                    title: 'Authority Gap',
+                    text: 'People in your orbit don\'t see you as the authority you are. Your expertise isn\'t translating into perceived credibility. Position your knowledge, don\'t just accumulate it.'
+                });
+            }
+
+            if (answers[5] === 2 || answers[5] === 3) {
+                insights.push({
+                    title: 'Visual Presence',
+                    text: 'People do business with people they can visualize. A professional photo that reflects your actual brand identity is non-negotiable. Invest in this.'
+                });
+            }
+
+            if (answers[9] === 3 || answers[9] === 2) {
+                insights.push({
+                    title: 'Differentiation',
+                    text: 'You can\'t stand out if you can\'t say what makes you different in one sentence. Your differentiator is the anchor for everything else.'
+                });
+            }
+
+            if (insights.length < 3) {
+                insights.push({
+                    title: 'Consistency Check',
+                    text: 'Audit your LinkedIn, website, bio, and how you speak in meetings. Are they telling the same story? Consistency builds trust.'
+                });
+            }
+
+            return insights.slice(0, 3);
+        }
+
+        function showResults() {
+            document.getElementById('contact-section').classList.remove('active');
+            document.getElementById('results-section').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('score-number').textContent = quizScore;
+            document.getElementById('score-headline').textContent = getScoreHeadline();
+
+            const archetype = archetypes[getArchetype()];
+            document.getElementById('archetype-name').textContent = archetype.name;
+            document.getElementById('archetype-description').textContent = archetype.description;
+
+            const insights = getInsights();
+            const insightsHtml = insights.map(insight => `
+                <div class="insight-card">
+                    <h4>${insight.title}</h4>
+                    <p>${insight.text}</p>
+                </div>
+            `).join('');
+            document.getElementById('insights-container').innerHTML = insightsHtml;
+
+            const ctaContainer = document.getElementById('cta-container');
+            let ctaHtml = '';
+
+            if (quizScore >= 36) {
+                ctaHtml = `
+                    <a href="https://calendly.com/jonathan-kurniawan" target="_blank" class="cta-button">Book a Strategy Call</a>
+                    <a href="https://calendly.com/jonathan-kurniawan" target="_blank" class="cta-button secondary">Free Discovery Call</a>
+                `;
+            } else if (quizScore >= 21) {
+                ctaHtml = `
+                    <a href="javascript:void(0)" class="cta-button">Download Brand Playbook</a>
+                    <a href="https://calendly.com/jonathan-kurniawan" target="_blank" class="cta-button secondary">Free Discovery Call</a>
+                `;
+            } else {
+                ctaHtml = `
+                    <a href="javascript:void(0)" class="cta-button">Get Audit Checklist</a>
+                    <a href="https://calendly.com/jonathan-kurniawan" target="_blank" class="cta-button secondary">Book Free Call</a>
+                `;
+            }
+
+            ctaContainer.innerHTML = ctaHtml;
+        }
+
+        // ===== UTILITY =====
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
